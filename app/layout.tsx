@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
+import { UserProvider } from "../context/UserContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,16 +19,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <nav className="bg-gray-800 p-4 text-white">
-          <div className="container mx-auto flex justify-between items-center">
-            <a href="/" className="text-xl font-bold">My App</a>
-            <div>
-              <a href="/" className="px-3 hover:text-gray-300">Home</a>
-              <a href="/contact" className="px-3 hover:text-gray-300">Contact</a>
+        <UserProvider>
+          <nav className="bg-gray-800 p-4 text-white">
+            <div className="container mx-auto flex justify-between items-center">
+              <Link href="/" className="text-xl font-bold">My App</Link>
+              <div>
+                <Link href="/" className="px-3 hover:text-gray-300">Home</Link>
+                <Link href="/contact" className="px-3 hover:text-gray-300">Contact</Link>
+              </div>
             </div>
-          </div>
-        </nav>
-        {children}
+          </nav>
+          {children}
+        </UserProvider>
       </body>
     </html>
   );
