@@ -10,6 +10,16 @@ export interface User {
   email: string;
   phone: string;
   website: string;
+  address: {
+    street: string;
+    suite: string;
+    city: string;
+    zipcode: string;
+  };
+  company: {
+    name: string;
+    catchPhrase: string;
+  };
 }
 
 // Define the context state
@@ -40,8 +50,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
         }
         const data = await response.json();
         setUsers(data);
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : 'An error occurred');
       } finally {
         setLoading(false);
       }
