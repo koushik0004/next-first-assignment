@@ -35,7 +35,7 @@ interface UserContextState {
 const UserContext = createContext<UserContextState | undefined>(undefined);
 
 // Create the provider component
-export function UserProvider({ children }: { children: ReactNode }) {
+export function UserProvider({ children }: Readonly<{ children: ReactNode }>) {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);

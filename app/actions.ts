@@ -9,14 +9,12 @@ export async function sendMessage(previousState: FormState, formData: FormData):
   const email = formData.get('email');
   const message = formData.get('message');
 
-  // Here you would typically send an email, save to a database, etc.
-  // For this example, we'll just log it to the console.
   console.log('Received message:');
   console.log('Name:', name);
   console.log('Email:', email);
   console.log('Message:', message);
   
-  // Simulate a delay
+  // Simulating delay
   await new Promise(resolve => setTimeout(resolve, 1000));
 
   // Check for errors, for example if the message is empty
